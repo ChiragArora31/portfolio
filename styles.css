@@ -287,6 +287,23 @@ hr {
     height: auto;
 }
 
+.github-chart[hidden] {
+    display: none;
+}
+
+.chart-shell {
+    color-scheme: light;
+}
+
+[data-theme="dark"] .chart-shell {
+    color-scheme: dark;
+}
+
+.chart-fallback {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
 .activity-note {
     margin: 0.55rem 0 0;
 }

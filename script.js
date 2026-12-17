@@ -4,8 +4,25 @@ const scrollProgress = document.getElementById('scrollProgress');
 const ageCounter = document.getElementById('ageCounter');
 const githubChart = document.getElementById('githubChart');
 
-const savedTheme = localStorage.getItem('theme') || 'light';
+let savedTheme = 'light';
+try {
+    savedTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+} catch {
+    // The page still works when browser storage is blocked.
+}
 html.setAttribute('data-theme', savedTheme);
+
+if (githubChart) {
+    const fallback = document.getElementById('githubChartFallback');
+    const showChart = () => {
+        githubChart.hidden = false;
+        fallback.hidden = true;
+    };
+    githubChart.addEventListener('load', showChart, { once: true });
+    if (githubChart.complete && githubChart.naturalWidth > 0) {
+        showChart();
+    }
+}
 
 function updateThemeLabel() {
     if (!themeToggle) {
@@ -15,10 +32,6 @@ function updateThemeLabel() {
     const currentTheme = html.getAttribute('data-theme');
     themeToggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
     themeToggle.querySelector('.theme-label').textContent = currentTheme === 'dark' ? 'light' : 'dark';
-
-    if (githubChart) {
-        githubChart.src = currentTheme === 'dark' ? githubChart.dataset.darkSrc : githubChart.dataset.lightSrc;
-    }
 }
 
 updateThemeLabel();
@@ -29,7 +42,11 @@ if (themeToggle) {
         const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
         html.setAttribute('data-theme', nextTheme);
-        localStorage.setItem('theme', nextTheme);
+        try {
+            localStorage.setItem('theme', nextTheme);
+        } catch {
+            // Keep the theme change for this page even without storage.
+        }
         updateThemeLabel();
     });
 }
@@ -61,5 +78,7 @@ function updateAgeCounter() {
     ageCounter.textContent = years.toFixed(9);
 }
 
-updateAgeCounter();
-setInterval(updateAgeCounter, 100);
+if (ageCounter) {
+    updateAgeCounter();
+    setInterval(updateAgeCounter, 100);
+}
