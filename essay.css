@@ -1,3 +1,42 @@
+.reading-essay .post-excerpt,
+.reading-essay .field-code {
+    margin: 2rem auto;
+    padding: 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-color);
+}
+
+.reading-essay .field-code {
+    overflow-x: auto;
+    font-size: clamp(.68rem, 2.6vw, .93rem);
+}
+
+.reading-essay .field-code code {
+    padding: 0;
+    border: 0;
+    white-space: pre;
+}
+
+.reading-essay .post-excerpt {
+    max-width: 33rem;
+    color: var(--muted-color);
+    font-size: .83rem;
+}
+
+.reading-essay .post-excerpt strong {
+    color: var(--text-color);
+    margin-right: .4rem;
+}
+
+.reading-essay .post-excerpt blockquote {
+    border: 0;
+    padding: 0;
+    margin: .75rem 0;
+    color: var(--text-color);
+    line-height: 1.55;
+}
+
 /* Quiet reading layout shared by new essays. */
 .reading-essay .essay-page {
     max-width: 728px;

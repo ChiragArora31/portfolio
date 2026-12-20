@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="If a coding agent can fix the bug for me, how do I become the engineer who knows where to look?">
+    <meta name="author" content="Chirag Arora">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How do you become a senior engineer now? - Chirag Arora">
+    <meta property="og:description" content="If a coding agent can fix the bug for me, how do I become the engineer who knows where to look?">
+    <meta property="og:url" content="https://www.chiragarora.tech/senior-engineer">
+    <meta property="article:published_time" content="2026-12-20T00:00:00+05:30">
+    <meta property="article:author" content="Chirag Arora">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How do you become a senior engineer now? - Chirag Arora">
+    <meta name="twitter:description" content="If a coding agent can fix the bug for me, how do I become the engineer who knows where to look?">
+    <meta name="twitter:creator" content="@iChiragArora">
+
+    <link rel="canonical" href="https://www.chiragarora.tech/senior-engineer">
+    <title>How do you become a senior engineer now? - Chirag Arora</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="essay.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "How do you become a senior engineer now?",
+        "description": "If a coding agent can fix the bug for me, how do I become the engineer who knows where to look?",
+        "datePublished": "2026-12-20",
+        "dateModified": "2026-12-20",
+        "author": {
+            "@type": "Person",
+            "name": "Chirag Arora",
+            "url": "https://www.chiragarora.tech/"
+        },
+        "mainEntityOfPage": "https://www.chiragarora.tech/senior-engineer",
+        "inLanguage": "en"
+    }
+    </script>
+</head>
+<body class="reading-essay">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <progress class="scroll-progress" id="scrollProgress" max="100" value="0" aria-label="Reading progress"></progress>
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="/">home</a>
+            <a href="/#work">work</a>
+            <a href="/#open-source">open source</a>
+            <a href="/writing">writing</a>
+            <a href="/collection">collection</a>
+            <a href="/#contact">contact</a>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                <span class="theme-label">theme</span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content" class="page essay-page">
+        <article>
+            <header class="essay-header">
+                <a class="essay-kicker" href="/writing">&larr; all writing</a>
+                <h1>How do you become a senior engineer now?</h1>
+                <p class="essay-dek">If a coding agent can fix the bug for me, how do I become the engineer who knows where to look?</p>
+                <div class="essay-meta">
+                    <span>Chirag Arora</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-12-20">dec 20, 2026</time>
+                    <span aria-hidden="true">·</span>
+                    <span>9 min read</span>
+                </div>
+            </header>
+
+            <div class="essay-body">
+                <p>In June I made a two-line change to a project called mem0. I’d like to use it as a job interview.</p>
+
+                <p>You’re building a search engine for memories. Someone searches for “food” and wants to know why a particular memory came first. There’s an option called <code>explain</code> for this. Set it to true and you get a breakdown of the score.</p>
+
+                <p>It works when you call the Python library. When you make the same request over HTTP, you get a perfectly good list of memories, a 200 OK, and no explanation.</p>
+
+                <p>Where would you look first?</p>
+
+                <p>Actually, wait a second. Pick a place.</p>
+
+                <p>The server knew enough about <code>explain</code> to accept it. The search code knew what to do with it. In between was a function that packed up the options to pass along. It packed the result limit and the score threshold. It left out <code>explain</code>.</p>
+
+                <p>Here’s the entire <a href="https://github.com/mem0ai/mem0/pull/5423/files">fix in the server</a>:</p>
+
+                <pre class="field-code"><code>if search_req.explain is not None:
+    params["explain"] = search_req.explain</code></pre>
+
+                <p>Now a slightly meaner interview question. Why didn’t I just write <code>if search_req.explain</code>?</p>
+
+                <p>One detail I left out. The person who’d worked on adding explanations to search in the first place was also me.</p>
+
+                <p>I’m a couple of years into my career. I’m quite happy to have a machine find mistakes like this one for me. I’d also like to become the sort of engineer who, on hearing the symptoms, has a pretty good idea where to look.</p>
+
+                <p>I’m less sure than I used to be that these two things will happen together.</p>
+
+                <h2>The bit before the answer</h2>
+
+                <p>Once you’ve seen those two lines, it’s almost impossible to remember how many other explanations sounded plausible thirty seconds ago. Perhaps the server was running an old version of the library. Perhaps it got the scores back and stripped them out when it converted the results to JSON.</p>
+
+                <p>If you picked the last one, you were wrong in a particularly useful way. You could put a single observation just after the library call and find out. Were the scores there?</p>
+
+                <p>That little wager is the part of debugging I’d be most reluctant to give up. It takes a vague belief about how a program works and makes it specific enough for the program to disagree with you.</p>
+
+                <p>For a long time, you got a fair number of these wagers for free. Even if all you wanted was to go home, you had to decide where to put the next print statement.</p>
+
+                <p>Now I can paste the symptoms into an agent and get back a patch, a regression test and a lucid explanation. I can follow every sentence. If you’d stopped me a minute earlier, though, would I have known which of the hundred things in the repository to ignore?</p>
+
+                <figure class="post-excerpt">
+                    <figcaption><strong>Andrej Karpathy</strong> @karpathy</figcaption>
+                    <blockquote><p>Generation (writing code) and discrimination (reading code) are different capabilities in the brain.</p></blockquote>
+                    <a href="https://x.com/karpathy/status/2015883857489522876">Read full post on X ↗</a> · Jan 26, 2026
+                </figure>
+
+                <p>I’d gladly forget the argument order of half the functions I use if I could still read the code just fine. What I’d like to add to Karpathy’s distinction is a third ability, somewhere between reading and writing: coming up with a plausible alternative to the code in front of you.</p>
+
+                <p>It’s surprisingly hard to review a decision if you can only think of one way to make it.</p>
+
+                <h2>Seven weeks later</h2>
+
+                <p>How would you even measure whether an assistant was helping you learn? Turn it off at the end of the afternoon and see how much you can do on your own?</p>
+
+                <p>A <a href="https://link.springer.com/article/10.1007/s40692-026-00410-4">study published this December</a> did that, and then did something I wish happened more often. The researchers came back.</p>
+
+                <p>They studied 152 students in an introductory programming course. The students who used AI got through syntax errors faster. On a closed-book test immediately afterwards, the two groups were hard to tell apart. Seven weeks later, the students taught without AI were better at, among other things, locating errors and choosing fixes.</p>
+
+                <p>It was a classroom comparison, not a randomised trial of professional engineers. But seven weeks sounds about right for something that happens at work.</p>
+
+                <p>You fix a bug on a Tuesday. By Friday you know more about that corner of the system than anyone on your team. Then you spend a month and a half doing something else. One morning a colleague sends you a graph and asks, “Could this be related to that thing you fixed?”</p>
+
+                <p>That’s the exam I care about.</p>
+
+                <h2>A much better use for a coding agent</h2>
+
+                <p>There’s a decent objection to all this. If I have the agent on Tuesday, presumably I’ll still have it seven weeks later. Why do I need to remember?</p>
+
+                <p>Sometimes I don’t. In fact, if the only way to operate a service is to employ the person who remembers a particular Tuesday, someone ought to fix the service.</p>
+
+                <p>But consider what made the colleague send you the graph. The axes say nothing about your old bug. The dashboard belongs to another team. Somewhere along the way, somebody noticed that two apparently unrelated things might have the same cause. Until that happens, nobody is asking the agent about Tuesday.</p>
+
+                <p>How do you get better at spotting a family resemblance between bugs? One way is to meet more members of the family. And here I think someone starting today has an extraordinary advantage.</p>
+
+                <p>Imagine asking a busy senior engineer to take a working copy of a service, break it in three different ways that look identical from the outside, and sit quietly while you investigate each one.</p>
+
+                <p>I’d feel a little ridiculous asking. I’d have no trouble asking a coding agent.</p>
+
+                <blockquote><p>In a disposable copy of this service, introduce one realistic bug that makes a valid search return results without score details. Don’t show me the diff or tell me which file you changed. Give me a failing request. Once I’ve diagnosed it, reset the copy and give me the same symptom with a different cause.</p></blockquote>
+
+                <p>On the first round you might spend twenty minutes reading the request handler. By the third, you’d probably want to see the input and output of the library call before reading any code at all. If the option never arrived, look upstream. If it arrived but the scores didn’t come back, look inside the library. If the scores came back, follow them out to the client. One observation, three possible directions.</p>
+
+                <p>Then swap roles. Break the service yourself and see if you can fool the agent while keeping the existing tests green. If you manage it, you’ve found something worth adding to the test suite.</p>
+
+                <p>This strikes me as a much more interesting prospect than having a tutor who can explain anything. You can now have something like a flight simulator for the particular piece of software you work on.</p>
+
+                <p>And you can practise the rare stuff. What happens if a worker finishes a job and dies before acknowledging the message? What if the next worker picks it up while the first is merely slow? I work with event-driven systems, and I’d much rather get to run both versions side by side on a laptop than wait for a production incident to teach me the difference.</p>
+
+                <p>There’s no special virtue in spending six hours on a bug. I’d quite like to spend the same afternoon on six variations of it.</p>
+
+                <h2>Who gets to decide?</h2>
+
+                <p>There’s a limit to the simulator. You can get very good at finding out what a program does without getting much practice deciding what it ought to do.</p>
+
+                <p>Take that second interview question. In Python, a simple truth check would drop an explicit <code>False</code> along with an omitted option. Today, if the library defaults to explanations being off, the two requests might give you identical results. Why bother distinguishing them?</p>
+
+                <p>Suppose a team later turns explanations on by default for its internal tools. A client that explicitly asked to leave them off would start getting extra data. The server would have quietly taken a decision away from the caller.</p>
+
+                <p>The tests I added check three cases: true, false and absent. For the last one, they check that the server leaves the choice to the library.</p>
+
+                <p>I like this example because you can know exactly how booleans work in Python and still have a perfectly reasonable disagreement about who should own the default. Now you have to go and find out what you promised people.</p>
+
+                <figure class="post-excerpt">
+                    <figcaption><strong>Felix Rieseberg</strong> @felixrieseberg</figcaption>
+                    <blockquote><p>The coding interview is dead, at least for my team at Anthropic.</p></blockquote>
+                    <a href="https://x.com/felixrieseberg/status/2115200995546566910">Read full post on X ↗</a> · Oct 27, 2026
+                </figure>
+
+                <p>In the <a href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">essay that went with that post</a>, Felix Rieseberg makes a point I find enormously encouraging. He says his advice is really for “engineers without social capital, status, or power.”</p>
+
+                <p>That’s a rather good description of what it feels like to join a company. You notice something odd. You have a theory about how to improve it. To find out whether you’re right, you need a week of someone’s time. Unfortunately, nobody yet has much reason to trust your estimate of what’s worth a week.</p>
+
+                <p>A working prototype changes the conversation. And a working prototype is increasingly something you can bring to the first conversation.</p>
+
+                <p>Say the support team spends part of every morning looking up orders that appear to be stuck. You could propose building them a dashboard. Or you could take a few made-up orders, build the screen, sit down with someone from support and ask them to walk you through yesterday morning.</p>
+
+                <p>With any luck they’ll tell you the screen is useless. They already know which orders are stuck. What they can’t tell is whether it’s safe to retry one without charging somebody twice.</p>
+
+                <p>You went in with a frontend problem and came out with a question about the guarantees of a payments system. I have a hard time imagining a better morning for a young engineer.</p>
+
+                <p>The nice thing is that you didn’t have to be right to earn that conversation. You had to make your misunderstanding visible enough for somebody to correct it.</p>
+
+                <h2>The second time around</h2>
+
+                <p>If I could ask for one thing from a team hiring early-career engineers, it would be the chance to work on the same problem twice.</p>
+
+                <p>Give me the first version of the retry tool. Have somebody experienced review the bits that could cost a customer money. Then, a month later, when support has stopped using it for a reason nobody anticipated, please don’t give that ticket to whoever happens to be free.</p>
+
+                <p>Send it back to me.</p>
+
+                <p>A surprising amount of experience must come from being around when the consequences of your own perfectly sensible decisions turn up. If I move on every time the code ships, I get very good at the opening moves.</p>
+
+                <p>There’s a lovely opportunity here for small teams. If a feature that used to fill a fortnight now takes three days, a new engineer might have time to sit with the people who asked for it, help roll it out, watch what happens and change their mind. In the old schedule, those parts of the job might have belonged to three other people.</p>
+
+                <p>I don’t know how long it’ll take me to become a senior engineer. I do have a better idea of what I’d like to get out of the next couple of years.</p>
+
+                <p>At the start of this essay I asked where you’d look first. I’ve since given you the answer, which rather spoils the question. So here’s another one.</p>
+
+                <p>A customer turns explanations <em>off</em>. They keep getting them. It only happens on the second search.</p>
+
+                <p>Where would you look first?</p>
+            </div>
+
+            <footer class="essay-footer">
+                <p><a href="/writing">&larr; back to all writing</a></p>
+            </footer>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
