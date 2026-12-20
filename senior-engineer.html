@@ -88,9 +88,9 @@
 
                 <p>Where would you look first?</p>
 
-                <p>Actually, wait a second. Pick a place.</p>
+                <p>Take a moment to think about it before reading on.</p>
 
-                <p>The server knew enough about <code>explain</code> to accept it. The search code knew what to do with it. In between was a function that packed up the options to pass along. It packed the result limit and the score threshold. It left out <code>explain</code>.</p>
+                <p>The server accepted <code>explain</code>. The search library supported it. But somewhere between the two, a function responsible for forwarding the search parameters had quietly left it out.</p>
 
                 <p>Here’s the entire <a href="https://github.com/mem0ai/mem0/pull/5423/files">fix in the server</a>:</p>
 
@@ -99,25 +99,25 @@
 
                 <p>Now look at the first line. Why didn’t I just write <code>if search_req.explain</code>?</p>
 
-                <p>One detail I left out. The person who’d worked on adding explanations to search in the first place was also me.</p>
+                <p>The slightly embarrassing part? I was the one who’d originally added explanations to search.</p>
 
                 <p>I’m a couple of years into my career. I’m quite happy to have a machine find mistakes like this one for me. I’d also like to become the sort of engineer who, on hearing the symptoms, has a pretty good idea where to look.</p>
 
-                <p>I’m less sure than I used to be that these two things will happen together.</p>
+                <p>If I’d let an agent find and fix this bug, what would I have learnt from it?</p>
 
                 <h2>The bit before the answer</h2>
 
                 <p>Once you’ve seen those two lines, it’s almost impossible to remember how many other explanations sounded plausible thirty seconds ago. Perhaps the server was running an old version of the library. Perhaps it got the scores back and stripped them out when it converted the results to JSON.</p>
 
-                <p>If you picked the last one, you were wrong in a particularly useful way. You could put a single observation just after the library call and find out. Were the scores there?</p>
+                <p>If you suspected the JSON conversion, you were wrong. But a single print statement after the library call would have told you that. And in the process, you’d have ruled out an entire part of the system.</p>
 
-                <p>That little wager is the part of debugging I’d be most reluctant to give up. It takes a vague belief about how a program works and makes it specific enough for the program to disagree with you.</p>
+                <p>This is the part of debugging I’d be most reluctant to give up. You form a theory about how something works, make a prediction, and let the program prove you wrong.</p>
 
-                <p>For a long time, you got a fair number of these wagers for free. Even if all you wanted was to go home, you had to decide where to put the next print statement.</p>
+                <p>Until recently, this kind of practice was almost unavoidable. Even if all you wanted was to go home, you had to decide where to put the next print statement.</p>
 
                 <p>Now I can paste the symptoms into an agent and get back a patch, a regression test and a lucid explanation. I can follow every sentence. If you’d stopped me a minute earlier, though, would I have known which of the hundred things in the repository to ignore?</p>
 
-                <p>I’d gladly forget the argument order of half the functions I use. What I want to keep practising is something in between reading code and writing it: coming up with a plausible alternative to the code in front of me.</p>
+                <p>I don’t particularly mind forgetting the order of arguments to a function. I’d be more concerned if I stopped wondering whether the function needed to exist at all.</p>
 
                 <p>It’s surprisingly hard to review a decision if you can only think of one way to make it.</p>
 
@@ -129,7 +129,7 @@
 
                 <p>They studied 152 students in an introductory programming course. The students who used AI got through syntax errors faster. On a closed-book test immediately afterwards, the two groups were hard to tell apart. Seven weeks later, the students taught without AI were better at, among other things, locating errors and choosing fixes.</p>
 
-                <p>It was a classroom comparison, not a randomised trial of professional engineers. But seven weeks sounds about right for something that happens at work.</p>
+                <p>I’d be careful about extrapolating from a classroom to professional software engineering. But there’s something interesting about that seven-week interval.</p>
 
                 <p>You fix a bug on a Tuesday. By Friday you know more about that corner of the system than anyone on your team. Then you spend a month and a half doing something else. One morning a colleague sends you a graph and asks, “Could this be related to that thing you fixed?”</p>
 
@@ -143,7 +143,7 @@
 
                 <p>But consider what made the colleague send you the graph. The axes say nothing about your old bug. The dashboard belongs to another team. Somewhere along the way, somebody noticed that two apparently unrelated things might have the same cause. Until that happens, nobody is asking the agent about Tuesday.</p>
 
-                <p>How do you get better at spotting a family resemblance between bugs? One way is to meet more members of the family. And here I think someone starting today has an extraordinary advantage.</p>
+                <p>A large part of engineering intuition is recognising a problem you’ve seen before, even when it looks quite different this time. And this is where I think someone starting today has an extraordinary advantage.</p>
 
                 <p>Imagine asking a busy senior engineer to take a working copy of a service, break it in three different ways that look identical from the outside, and sit quietly while you investigate each one.</p>
 
@@ -172,7 +172,9 @@
 
                 <p>Then swap roles. Break the service yourself and see if you can fool the agent while keeping the existing tests green. If you manage it, you’ve found something worth adding to the test suite.</p>
 
-                <p>This strikes me as a much more interesting prospect than having a tutor who can explain anything. You can now have something like a flight simulator for the particular piece of software you work on.</p>
+                <p>We talk a lot about AI as a personal tutor. I’m more interested in the possibility of using it as a flight simulator for software engineering.</p>
+
+                <p>A pilot doesn’t have to wait for an engine failure to practise dealing with one. Why should an engineer?</p>
 
                 <p>And you can practise the rare stuff. What happens if a worker finishes a job and dies before acknowledging the message? What if the next worker picks it up while the first is merely slow? I work with event-driven systems, and I’d much rather get to run both versions side by side on a laptop than wait for a production incident to teach me the difference.</p>
 
@@ -190,6 +192,8 @@
 
                 <p>I like this example because you can know exactly how booleans work in Python and still have a perfectly reasonable disagreement about who should own the default. Now you have to go and find out what you promised people.</p>
 
+                <p>There’s another question here. If writing code is becoming a smaller part of what distinguishes a good engineer from an average one, how do you recognise a promising engineer who hasn’t yet had the opportunity to make many important decisions?</p>
+
                 <div class="essay-post">
                     <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none" data-align="center">
                         <p>“The coding interview is dead, at least for my team at Anthropic.”</p>
@@ -197,11 +201,11 @@
                     </blockquote>
                 </div>
 
-                <p>In the <a href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">essay that went with that post</a>, Felix Rieseberg makes a point I find enormously encouraging. He says his advice is really for “engineers without social capital, status, or power.”</p>
+                <p>What I found particularly interesting was how Felix defined a junior engineer in his <a href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">accompanying essay</a>. He says his advice is really for “engineers without social capital, status, or power.”</p>
 
                 <p>That’s a rather good description of what it feels like to join a company. You notice something odd. You have a theory about how to improve it. To find out whether you’re right, you need a week of someone’s time. Unfortunately, nobody yet has much reason to trust your estimate of what’s worth a week.</p>
 
-                <p>A working prototype changes the conversation. And a working prototype is increasingly something you can bring to the first conversation.</p>
+                <p>Until recently, you might have needed someone’s permission to spend a week building a prototype. Now you can often bring one to the meeting where you would have asked for that permission.</p>
 
                 <p>Say the support team spends part of every morning looking up orders that appear to be stuck. You could propose building them a dashboard. Or you could take a few made-up orders, build the screen, sit down with someone from support and ask them to walk you through yesterday morning.</p>
 
@@ -219,13 +223,17 @@
 
                 <p>Send it back to me.</p>
 
-                <p>A surprising amount of experience must come from being around when the consequences of your own perfectly sensible decisions turn up. If I move on every time the code ships, I get very good at the opening moves.</p>
+                <p>I suspect a lot of what we call experience comes from living with the consequences of decisions that seemed perfectly reasonable at the time. If I move on every time the code ships, I get very good at the opening moves.</p>
 
                 <p>There’s a lovely opportunity here for small teams. If a feature that used to fill a fortnight now takes three days, a new engineer might have time to sit with the people who asked for it, help roll it out, watch what happens and change their mind. In the old schedule, those parts of the job might have belonged to three other people.</p>
 
+                <p>For most of the history of software engineering, learning was a byproduct of getting work done. Increasingly, it’s going to be something we have to design for.</p>
+
+                <p>The encouraging part is that we now have considerably better tools to design it with.</p>
+
                 <p>I don’t know how long it’ll take me to become a senior engineer. I do have a better idea of what I’d like to get out of the next couple of years.</p>
 
-                <p>At the start of this essay I asked where you’d look first. I’ve since given you the answer, which rather spoils the question. So here’s another one.</p>
+                <p>Actually, let’s try the mem0 example once more.</p>
 
                 <p>A customer turns explanations <em>off</em>. They keep getting them. It only happens on the second search.</p>
 
