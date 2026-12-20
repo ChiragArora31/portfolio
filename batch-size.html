@@ -35,7 +35,7 @@
         "headline": "The batch size of software",
         "description": "When implementation gets cheaper, the size of the work we delegate becomes a design decision.",
         "datePublished": "2026-10-26",
-        "dateModified": "2026-10-26",
+        "dateModified": "2026-12-20",
         "author": {
             "@type": "Person",
             "name": "Chirag Arora",
@@ -108,7 +108,14 @@
 
                 <h2 id="the-expensive-part-of-being-wrong">The expensive part of being wrong</h2>
 
-                <p>In <a href="https://x.com/karpathy/status/1915581920022585597">an April 2025 post</a>, Andrej Karpathy described a rhythm for AI-assisted coding. One instruction was: “Describe the next single, concrete incremental change we're trying to implement.” He followed it with choosing an approach, reviewing, testing, and committing.</p>
+                <p>Andrej Karpathy’s instructions for coding with AI include a small but useful constraint: describe the next change.</p>
+
+                <div class="essay-post">
+                    <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none" data-align="center">
+                        <p>“Describe the next single, concrete incremental change we're trying to implement.”</p>
+                        <a href="https://x.com/karpathy/status/1915581920022585597">Andrej Karpathy on X ↗</a>
+                    </blockquote>
+                </div>
 
                 <p>The important word there is “next.” You are allowed to learn something before deciding what follows.</p>
 
@@ -116,13 +123,22 @@
 
                 <p>Another is to make one authorized request export the currently filtered rows, even if the button is ugly and large files are still unsupported. That crosses several layers, but answers an important question. You can then decide whether a background job is necessary at all.</p>
 
+                <figure class="lesson">
+                    <figcaption>Which rows belong in the file?</figcaption>
+                    <p>Imagine a table with 800 orders. You filter it down to 12, then click Export. When do you first notice the file contains all 800?</p>
+                    <strong>Build layer by layer</strong>
+                    <div class="steps"><span>Query</span><span>Endpoint</span><span>Button</span><b>Open CSV</b></div>
+                    <strong>Try one export first</strong>
+                    <div class="steps"><span>Request</span><b>Open CSV</b><span>Button</span><span>Queue?</span></div>
+                    <small>Steps show order, not duration. The highlighted step is the first time someone checks the rows.</small>
+                </figure>
+
                 <p>A small batch should close a question. Merely finishing a file doesn't do that.</p>
 
                 <p>This gets more valuable when code is cheap to produce. An agent can make an uncertain decision look established very quickly. It can give it types, tests, documentation, and a pleasing interface. You then have to distinguish the work worth keeping from the work that faithfully implements the wrong idea.</p>
 
                 <p>Deleting generated code may be cheap. Discovering which assumptions it spread through the system can still be expensive.</p>
 
-                <p>There is a human cost too. Simon Willison <a href="https://bsky.app/profile/simonwillison.net/post/3meus4jrlqk2g">described losing a “firm mental model”</a> of his software as unreviewed AI-generated code accumulated. You can end up owning a working system while becoming less able to reason about its next change.</p>
 
                 <h2 id="a-long-leash-with-short-feedback">A long leash with short feedback</h2>
 
@@ -164,5 +180,6 @@
     </main>
 
     <script src="script.js"></script>
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>

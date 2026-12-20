@@ -117,13 +117,7 @@
 
                 <p>Now I can paste the symptoms into an agent and get back a patch, a regression test and a lucid explanation. I can follow every sentence. If you’d stopped me a minute earlier, though, would I have known which of the hundred things in the repository to ignore?</p>
 
-                <figure class="post-excerpt">
-                    <figcaption><strong>Andrej Karpathy</strong> @karpathy</figcaption>
-                    <blockquote><p>Generation (writing code) and discrimination (reading code) are different capabilities in the brain.</p></blockquote>
-                    <a href="https://x.com/karpathy/status/2015883857489522876">Read full post on X ↗</a> · Jan 26, 2026
-                </figure>
-
-                <p>I’d gladly forget the argument order of half the functions I use if I could still read the code just fine. What I’d like to add to Karpathy’s distinction is a third ability, somewhere between reading and writing: coming up with a plausible alternative to the code in front of you.</p>
+                <p>I’d gladly forget the argument order of half the functions I use. What I want to keep practising is something in between reading code and writing it: coming up with a plausible alternative to the code in front of me.</p>
 
                 <p>It’s surprisingly hard to review a decision if you can only think of one way to make it.</p>
 
@@ -157,7 +151,24 @@
 
                 <blockquote><p>In a disposable copy of this service, introduce one realistic bug that makes a valid search return results without score details. Don’t show me the diff or tell me which file you changed. Give me a failing request. Once I’ve diagnosed it, reset the copy and give me the same symptom with a different cause.</p></blockquote>
 
-                <p>On the first round you might spend twenty minutes reading the request handler. By the third, you’d probably want to see the input and output of the library call before reading any code at all. If the option never arrived, look upstream. If it arrived but the scores didn’t come back, look inside the library. If the scores came back, follow them out to the client. One observation, three possible directions.</p>
+                <p>On the first round you might spend twenty minutes reading the request handler. By the third, you’d probably want to see the input and output of the library call before reading any code at all.</p>
+
+                <figure class="lesson">
+                    <figcaption>Three searches. Same missing scores.</figcaption>
+                    <p>Each client sent <code>explain: true</code>. Here’s what crossed the library boundary. Where would you look next? Open each trace to check your guess.</p>
+                    <details>
+                        <summary>01 &nbsp; Flag in: missing · Scores out: missing</summary>
+                        <p><strong>Request handler.</strong> The flag disappeared before search ran. Check which options the server forwarded.</p>
+                    </details>
+                    <details>
+                        <summary>02 &nbsp; Flag in: present · Scores out: missing</summary>
+                        <p><strong>Search library.</strong> The flag got through. Check whether this version of the library computes score details.</p>
+                    </details>
+                    <details>
+                        <summary>03 &nbsp; Flag in: present · Scores out: present</summary>
+                        <p><strong>Response handler.</strong> Search returned the scores. Check what the server kept when it built the response.</p>
+                    </details>
+                </figure>
 
                 <p>Then swap roles. Break the service yourself and see if you can fool the agent while keeping the existing tests green. If you manage it, you’ve found something worth adding to the test suite.</p>
 
@@ -179,11 +190,12 @@
 
                 <p>I like this example because you can know exactly how booleans work in Python and still have a perfectly reasonable disagreement about who should own the default. Now you have to go and find out what you promised people.</p>
 
-                <figure class="post-excerpt">
-                    <figcaption><strong>Felix Rieseberg</strong> @felixrieseberg</figcaption>
-                    <blockquote><p>The coding interview is dead, at least for my team at Anthropic.</p></blockquote>
-                    <a href="https://x.com/felixrieseberg/status/2115200995546566910">Read full post on X ↗</a> · Oct 27, 2026
-                </figure>
+                <div class="essay-post">
+                    <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none" data-align="center">
+                        <p>“The coding interview is dead, at least for my team at Anthropic.”</p>
+                        <a href="https://x.com/felixrieseberg/status/2115200995546566910">Felix Rieseberg on X ↗</a>
+                    </blockquote>
+                </div>
 
                 <p>In the <a href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">essay that went with that post</a>, Felix Rieseberg makes a point I find enormously encouraging. He says his advice is really for “engineers without social capital, status, or power.”</p>
 
@@ -227,5 +239,6 @@
     </main>
 
     <script src="script.js"></script>
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>

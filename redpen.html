@@ -28,6 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="redpen.css">
+    <link rel="stylesheet" href="essay.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -35,7 +36,7 @@
     "headline": "The work after “done”",
     "description": "Coding agents can hand us an implementation. Redpen asks what evidence should count as a completed task.",
     "datePublished": "2026-10-03",
-    "dateModified": "2026-10-03",
+    "dateModified": "2026-12-20",
     "author": {
         "@type": "Person",
         "name": "Chirag Arora",
@@ -86,7 +87,7 @@
 
                 <p>Instead of asking a tool to complete a line of code, we can ask it to work through a problem: inspect the code, make a change, run commands, and revise the result.</p>
 
-                <p>It is no longer a fringe workflow. In Stack Overflow's <a href="https://survey.stackoverflow.co/2025/ai">2025 developer survey</a>, 84% of respondents said they used or planned to use AI tools in development. That includes ordinary assistants, not just autonomous agents. More specifically, GitHub <a href="https://github.blog/ai-and-ml/github-copilot/copilot-faster-smarter-and-built-for-how-you-work-now/">reported in October 2025</a> that its coding agent was contributing to roughly 1.2 million pull requests a month.</p>
+                <p>GitHub <a href="https://github.blog/ai-and-ml/github-copilot/copilot-faster-smarter-and-built-for-how-you-work-now/">reported in October 2025</a> that its coding agent was contributing to roughly 1.2 million pull requests a month.</p>
 
                 <p>But the last step of the workflow is still familiar. You open the diff and try to work out whether the task was actually completed.</p>
 
@@ -170,7 +171,17 @@ redpen check</code></pre>
 
                 <pre tabindex="0" aria-label="Code example"><code>assert.deepEqual(page(null), [1, 2]);</code></pre>
 
-                <p>If this assertion fails on the baseline and passes on the current code, the test distinguishes the two implementations on the behavior we specified. If it passes on both, it hasn't demonstrated the regression.</p>
+                <figure class="lesson">
+                    <figcaption>Would the test catch yesterday’s bug?</figcaption>
+                    <table>
+                        <thead><tr><th scope="col">What we ask</th><th scope="col">Before<br>[]</th><th scope="col">After<br>[1, 2]</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Is it an array?</th><td>Pass</td><td>Pass</td></tr>
+                            <tr><th scope="row">Is it the first page?</th><td class="caught">Fail</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                    <small>Cover the “Before” column. Both tests look equally reassuring. Only one would have caught the bug.</small>
+                </figure>
 
                 <p>Redpen v0.4 adds an opt-in verifier for this comparison:</p>
 
@@ -239,7 +250,7 @@ redpen check</code></pre>
 
                 <hr>
 
-                <p><em>Redpen v0.4 is <a href="https://github.com/ChiragArora31/Redpen">open source</a> and available as <code>redpen-cli</code> on npm. To try it, run <code>npm install -g redpen-cli</code>. The <a href="https://github.com/ChiragArora31/Redpen/blob/466df0f/scripts/demo-cases.mjs">five-case demo</a> uses real temporary Git repositories and simulated completion messages; its checks run independently.</em></p>
+                <p><em>Redpen v0.4 is open source and available as <code>redpen-cli</code> on npm. To try it, run <code>npm install -g redpen-cli</code>. The <a href="https://github.com/ChiragArora31/Redpen/blob/466df0f/scripts/demo-cases.mjs">five-case demo</a> uses real temporary Git repositories and simulated completion messages; its checks run independently.</em></p>
             </div>
 
             <footer class="essay-footer">
