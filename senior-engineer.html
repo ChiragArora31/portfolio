@@ -80,7 +80,7 @@
             </header>
 
             <div class="essay-body">
-                <p>In June I made a two-line change to a project called mem0. I’d like to use it as a job interview.</p>
+                <p>In June, I made a two-line change to an open-source project called mem0. The interesting part wasn’t writing those two lines. It was knowing where to put them.</p>
 
                 <p>You’re building a search engine for memories. Someone searches for “food” and wants to know why a particular memory came first. There’s an option called <code>explain</code> for this. Set it to true and you get a breakdown of the score.</p>
 
@@ -97,7 +97,7 @@
                 <pre class="field-code"><code>if search_req.explain is not None:
     params["explain"] = search_req.explain</code></pre>
 
-                <p>Now a slightly meaner interview question. Why didn’t I just write <code>if search_req.explain</code>?</p>
+                <p>Now look at the first line. Why didn’t I just write <code>if search_req.explain</code>?</p>
 
                 <p>One detail I left out. The person who’d worked on adding explanations to search in the first place was also me.</p>
 
@@ -182,7 +182,7 @@
 
                 <p>There’s a limit to the simulator. You can get very good at finding out what a program does without getting much practice deciding what it ought to do.</p>
 
-                <p>Take that second interview question. In Python, a simple truth check would drop an explicit <code>False</code> along with an omitted option. Today, if the library defaults to explanations being off, the two requests might give you identical results. Why bother distinguishing them?</p>
+                <p>Remember that <code>is not None</code> in the first line? Without it, the server would treat an explicit <code>False</code> as if the caller had left the option out. If the library turns explanations off by default, both requests give you the same result. Why bother distinguishing them?</p>
 
                 <p>Suppose a team later turns explanations on by default for its internal tools. A client that explicitly asked to leave them off would start getting extra data. The server would have quietly taken a decision away from the caller.</p>
 
